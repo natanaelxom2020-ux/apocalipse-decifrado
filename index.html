@@ -28,6 +28,14 @@ h2{font-size:clamp(28px,4.4vw,44px);line-height:1.12;font-weight:800;text-align:
 .ref{display:block;font:700 12px Poppins;letter-spacing:.08em;font-style:normal;margin-top:6px;opacity:.8}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1710127516116386');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1710127516116386&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -609,6 +617,8 @@ footer p{max-width:760px;margin:8px auto}
 // ====== COLE AQUI O LINK DE CHECKOUT ======
 const CHECKOUT = "https://pay.wiapy.com/CWFke9lXcXO";
 document.getElementById("ck").href = CHECKOUT;
+document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(a=>a.addEventListener("click",()=>{try{fbq("track","InitiateCheckout",{value:27.90,currency:"BRL",content_name:"Apocalipse Decifrado"})}catch(e){}}));
+
 
 // ---------- botão fixo: aparece depois do topo e some na oferta ----------
 { const stk = document.getElementById("stk"), hero = document.querySelector(".hero"), of = document.getElementById("oferta");
